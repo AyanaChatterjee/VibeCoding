@@ -1,0 +1,121 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Professional text extraction tool - Extract text from images, PDFs, and documents with high accuracy and ease">
+    <meta name="keywords" content="text extraction, OCR, PDF to text, image to text, document processing">
+    <meta name="author" content="Text Extractor">
+    <title>Text Extractor - Text Extraction from Images, PDFs & Documents</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header" role="banner">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-file-text" aria-hidden="true"></i>
+                    <h1>Text Extractor</h1>
+                </div>
+                <p class="subtitle">Text extraction from images, PDFs, and Word documents with advanced OCR technology</p>
+                
+                <!-- Feature highlights -->
+                <!--<div class="feature-highlights">
+                    <div class="feature-item">
+                        <i class="fas fa-shield-alt" aria-hidden="true"></i>
+                        <span>Secure & Private</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-bolt" aria-hidden="true"></i>
+                        <span>Fast Processing</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle" aria-hidden="true"></i>
+                        <span>High Accuracy</span>
+                    </div>
+                </div>-->
+            </div>
+        </header>
+
+        <main class="main-content" role="main">
+            <div class="content-layout">
+                <!-- Left Panel - Upload Section -->
+                <div class="left-panel">
+                    <section class="upload-section" aria-labelledby="upload-title">
+                        <div class="upload-area" id="uploadArea" role="button" tabindex="0" aria-label="Upload file area">
+                            <div class="upload-content">
+                                <i class="fas fa-cloud-upload-alt upload-icon" aria-hidden="true"></i>
+                                <h3 id="upload-title">Drag & Drop Your File Here</h3>
+                                <p>or <span class="browse-text">click to browse</span></p>
+                                <input type="file" id="fileInput" accept=".pdf,.docx,.png,.jpg,.jpeg,.bmp,.tiff,.gif" hidden aria-label="File input">
+                                <div class="supported-formats">
+                                    <small>Supported formats: PDF, DOCX, PNG, JPG, JPEG, BMP, TIFF, GIF (max 10MB)</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="progress-container" id="progressContainer" style="display: none;" role="progressbar" aria-label="Upload progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill"></div>
+                            </div>
+                            <div class="progress-text" id="progressText">Uploading...</div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Right Panel - Results Section -->
+                <div class="right-panel">
+                    <section class="results-section" id="resultsSection" style="display: none;" aria-labelledby="results-title">
+                        <div class="file-info" id="fileInfo">
+                            <div class="file-details">
+                                <i class="fas fa-file" aria-hidden="true"></i>
+                                <div>
+                                    <div class="file-name" id="fileName"></div>
+                                    <div class="file-meta" id="fileMeta"></div>
+                                </div>
+                            </div>
+                            <div class="file-actions">
+                                <button class="btn btn-secondary" id="downloadBtn" aria-label="Download extracted text">
+                                    <i class="fas fa-download" aria-hidden="true"></i> Download Text
+                                </button>
+                                <button class="btn btn-primary" id="copyBtn" aria-label="Copy extracted text to clipboard">
+                                    <i class="fas fa-copy" aria-hidden="true"></i> Copy Text
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="text-output">
+                            <div class="text-header">
+                                <h3 id="results-title">Extracted Text</h3>
+                                <div class="text-stats" id="textStats"></div>
+                            </div>
+                            <div class="text-content" id="textContent" role="textbox" aria-label="Extracted text content" tabindex="0"></div>
+                        </div>
+                    </section>
+
+                    <section class="error-section" id="errorSection" style="display: none;" aria-labelledby="error-title">
+                        <div class="error-content">
+                            <i class="fas fa-exclamation-triangle" aria-hidden="true"></i>
+                            <h3 id="error-title">Error</h3>
+                            <p id="errorMessage"></p>
+                            <button class="btn btn-primary" id="tryAgainBtn" aria-label="Try uploading again">Try Again</button>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
